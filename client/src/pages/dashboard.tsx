@@ -15,7 +15,7 @@ export default function Dashboard() {
   const [currentDate, setCurrentDate] = useState(getCurrentDate());
   const [searchQuery, setSearchQuery] = useState("");
   const [categoryFilter, setCategoryFilter] = useState("all");
-  const [statusFilter, setStatusFilter] = useState("all");
+  const [statusFilter, setStatusFilter] = useState("pending");
 
   const { data: todayTasks = [], isLoading } = useQuery<Task[]>({
     queryKey: ["/api/tasks/date", currentDate],
@@ -36,9 +36,12 @@ export default function Dashboard() {
       task.description?.toLowerCase().includes(searchQuery.toLowerCase());
     
     const matchesCategory = !categoryFilter || categoryFilter === "all" || task.category === categoryFilter;
-    const matchesStatus = !statusFilter || statusFilter === "all" || 
-      (statusFilter === "completed" && task.completed) ||
-      (statusFilter === "pending" && !task.completed);
+    
+    // Handle status filtering: hide completed tasks by default, show all when "all" is selected
+    const matchesStatus = statusFilter === "completed" ? task.completed : 
+                         statusFilter === "pending" ? !task.completed :
+                         statusFilter === "all" ? true : 
+                         !task.completed; // Default: show only pending tasks
 
     return matchesSearch && matchesCategory && matchesStatus;
   });
@@ -150,12 +153,12 @@ export default function Dashboard() {
                     </Select>
                     <Select value={statusFilter} onValueChange={setStatusFilter}>
                       <SelectTrigger className="w-32">
-                        <SelectValue placeholder="All Status" />
+                        <SelectValue placeholder="Status" />
                       </SelectTrigger>
                       <SelectContent>
-                        <SelectItem value="all">All Status</SelectItem>
+                        <SelectItem value="pending">Pending Tasks</SelectItem>
                         <SelectItem value="completed">Completed</SelectItem>
-                        <SelectItem value="pending">Pending</SelectItem>
+                        <SelectItem value="all">All Status</SelectItem>
                       </SelectContent>
                     </Select>
                   </div>
