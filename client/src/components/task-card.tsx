@@ -78,7 +78,7 @@ export function TaskCard({ task }: TaskCardProps) {
       <div className="flex items-start space-x-4">
         <div className="flex-shrink-0 mt-1">
           <Checkbox
-            checked={task.completed || false}
+            checked={Boolean(task.completed)}
             onCheckedChange={handleToggleComplete}
             disabled={isUpdating}
             className="w-5 h-5"

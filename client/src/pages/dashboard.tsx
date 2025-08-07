@@ -2,6 +2,7 @@ import { useState } from "react";
 import { useQuery } from "@tanstack/react-query";
 import { format, parseISO, addDays, subDays } from "date-fns";
 import { Calendar, Search, User, GraduationCap, ChevronLeft, ChevronRight, Plus } from "lucide-react";
+import { Link } from "wouter";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
@@ -102,12 +103,16 @@ export default function Dashboard() {
                 <button className="px-6 py-4 text-sm font-medium text-blue-600 border-b-2 border-blue-600 bg-blue-50">
                   <span className="mr-2">📋</span>Daily Tasks
                 </button>
-                <button className="px-6 py-4 text-sm font-medium text-gray-500 hover:text-gray-700 transition-colors">
-                  <span className="mr-2">📅</span>Calendar View
-                </button>
-                <button className="px-6 py-4 text-sm font-medium text-gray-500 hover:text-gray-700 transition-colors">
-                  <span className="mr-2">📊</span>Analytics
-                </button>
+                <Link href="/calendar">
+                  <button className="px-6 py-4 text-sm font-medium text-gray-500 hover:text-gray-700 transition-colors">
+                    <span className="mr-2">📅</span>Calendar View
+                  </button>
+                </Link>
+                <Link href="/analytics">
+                  <button className="px-6 py-4 text-sm font-medium text-gray-500 hover:text-gray-700 transition-colors">
+                    <span className="mr-2">📊</span>Analytics
+                  </button>
+                </Link>
               </div>
 
               {/* Search and Filter Bar */}
