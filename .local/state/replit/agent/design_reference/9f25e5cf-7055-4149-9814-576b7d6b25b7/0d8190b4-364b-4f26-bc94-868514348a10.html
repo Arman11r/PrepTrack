@@ -1,0 +1,518 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>40-Day Placement Prep Tracker</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        'os': '#9C27B0',
+                        'dbms': '#2196F3', 
+                        'cn': '#00BCD4',
+                        'oops': '#4CAF50',
+                        'dsa': '#FF9800',
+                        'react': '#E91E63',
+                        'sql': '#795548',
+                        'node': '#43A047',
+                        'system': '#607D8B'
+                    },
+                    fontFamily: {
+                        'inter': ['Inter', 'sans-serif']
+                    }
+                }
+            }
+        };
+    </script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        body { font-family: 'Inter', sans-serif; }
+        .progress-ring {
+            transition: stroke-dasharray 0.35s;
+            transform: rotate(-90deg);
+            transform-origin: 50% 50%;
+        }
+    </style>
+</head>
+<body class="bg-gray-50 min-h-screen">
+    <!-- @COMPONENT: AppHeader -->
+    <header class="bg-white shadow-sm border-b border-gray-200 sticky top-0 z-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-16">
+                <div class="flex items-center space-x-4">
+                    <div class="bg-blue-600 rounded-lg p-2">
+                        <i class="fas fa-graduation-cap text-white text-xl"></i>
+                    </div>
+                    <div>
+                        <h1 class="text-xl font-semibold text-gray-900">40-Day Placement Prep</h1>
+                        <p class="text-sm text-gray-500" data-bind="user.currentDay">Day 8 of 40</p>
+                    </div>
+                </div>
+                <div class="flex items-center space-x-4">
+                    <!-- @STATE: showSearch:boolean = false -->
+                    <button data-event="click:toggleSearch" class="text-gray-400 hover:text-gray-600 transition-colors">
+                        <i class="fas fa-search text-lg"></i>
+                    </button>
+                    <button data-event="click:showCalendar" class="text-gray-400 hover:text-gray-600 transition-colors">
+                        <i class="fas fa-calendar-alt text-lg"></i>
+                    </button>
+                    <button data-event="click:showProfile" class="bg-blue-100 rounded-full p-2">
+                        <i class="fas fa-user text-blue-600"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </header>
+    <!-- @END_COMPONENT: AppHeader -->
+
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6">
+        <div class="grid grid-cols-1 lg:grid-cols-4 gap-6">
+            
+            <!-- @COMPONENT: Sidebar -->
+            <div class="lg:col-span-1 space-y-6">
+                <!-- Progress Overview Card -->
+                <div class="bg-white rounded-xl shadow-sm border border-gray-200 p-6">
+                    <h3 class="text-lg font-semibold text-gray-900 mb-4">Overall Progress</h3>
+                    <div class="flex justify-center mb-4">
+                        <div class="relative w-24 h-24">
+                            <svg class="w-24 h-24" viewBox="0 0 100 100">
+                                <circle cx="50" cy="50" r="45" fill="none" stroke="#E5E7EB" stroke-width="8"/>
+                                <circle cx="50" cy="50" r="45" fill="none" stroke="#10B981" stroke-width="8" 
+                                        stroke-dasharray="226" stroke-dashoffset="158" class="progress-ring"/>
+                            </svg>
+                            <div class="absolute inset-0 flex items-center justify-center">
+                                <span class="text-2xl font-bold text-gray-900" data-bind="progress.percentage">32%</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="space-y-2">
+                        <div class="flex justify-between text-sm">
+                            <span class="text-gray-600">Completed Tasks</span>
+                            <span class="font-medium text-gray-900" data-bind="progress.completed">89/280</span>
+                        </div>
+                        <div class="flex justify-between text-sm">
+                            <span class="text-gray-600">Days Remaining</span>
+                            <span class="font-medium text-gray-900" data-bind="progress.daysLeft">32</span>
+                        </div>
+                        <div class="flex justify-between text-sm">
+                            <span class="text-gray-600">Current Streak</span>
+                            <span class="font-medium text-green-600" data-bind="progress.streak">7 days</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Category Progress -->
+                <div class="bg-white rounded-xl shadow-sm border border-gray-200 p-6">
+                    <h3 class="text-lg font-semibold text-gray-900 mb-4">Category Progress</h3>
+                    <div class="space-y-4">
+                        <!-- @MAP: categories.map(category => ( -->
+                        <div class="space-y-2">
+                            <div class="flex justify-between items-center">
+                                <div class="flex items-center space-x-2">
+                                    <div class="w-3 h-3 rounded-full bg-os"></div>
+                                    <span class="text-sm font-medium text-gray-700">OS</span>
+                                </div>
+                                <span class="text-xs text-gray-500" data-bind="category.progress">12/14</span>
+                            </div>
+                            <div class="bg-gray-200 rounded-full h-2">
+                                <div class="bg-os h-2 rounded-full" style="width: 86%"></div>
+                            </div>
+                        </div>
+                        
+                        <div class="space-y-2">
+                            <div class="flex justify-between items-center">
+                                <div class="flex items-center space-x-2">
+                                    <div class="w-3 h-3 rounded-full bg-dbms"></div>
+                                    <span class="text-sm font-medium text-gray-700">DBMS</span>
+                                </div>
+                                <span class="text-xs text-gray-500" data-bind="category.progress">10/14</span>
+                            </div>
+                            <div class="bg-gray-200 rounded-full h-2">
+                                <div class="bg-dbms h-2 rounded-full" style="width: 71%"></div>
+                            </div>
+                        </div>
+                        
+                        <div class="space-y-2">
+                            <div class="flex justify-between items-center">
+                                <div class="flex items-center space-x-2">
+                                    <div class="w-3 h-3 rounded-full bg-dsa"></div>
+                                    <span class="text-sm font-medium text-gray-700">Java DSA</span>
+                                </div>
+                                <span class="text-xs text-gray-500" data-bind="category.progress">8/21</span>
+                            </div>
+                            <div class="bg-gray-200 rounded-full h-2">
+                                <div class="bg-dsa h-2 rounded-full" style="width: 38%"></div>
+                            </div>
+                        </div>
+                        
+                        <div class="space-y-2">
+                            <div class="flex justify-between items-center">
+                                <div class="flex items-center space-x-2">
+                                    <div class="w-3 h-3 rounded-full bg-react"></div>
+                                    <span class="text-sm font-medium text-gray-700">React</span>
+                                </div>
+                                <span class="text-xs text-gray-500" data-bind="category.progress">3/14</span>
+                            </div>
+                            <div class="bg-gray-200 rounded-full h-2">
+                                <div class="bg-react h-2 rounded-full" style="width: 21%"></div>
+                            </div>
+                        </div>
+                        <!-- @END_MAP )) -->
+                    </div>
+                </div>
+
+                <!-- Quick Stats -->
+                <div class="bg-white rounded-xl shadow-sm border border-gray-200 p-6">
+                    <h3 class="text-lg font-semibold text-gray-900 mb-4">Today's Stats</h3>
+                    <div class="grid grid-cols-2 gap-4">
+                        <div class="text-center">
+                            <div class="text-2xl font-bold text-green-600" data-bind="todayStats.completed">6</div>
+                            <div class="text-xs text-gray-500">Completed</div>
+                        </div>
+                        <div class="text-center">
+                            <div class="text-2xl font-bold text-orange-600" data-bind="todayStats.remaining">1</div>
+                            <div class="text-xs text-gray-500">Remaining</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <!-- @END_COMPONENT: Sidebar -->
+
+            <!-- @COMPONENT: MainContent -->
+            <div class="lg:col-span-3 space-y-6">
+                <!-- Navigation Tabs -->
+                <div class="bg-white rounded-xl shadow-sm border border-gray-200">
+                    <div class="flex border-b border-gray-200">
+                        <button data-event="click:showDailyView" class="px-6 py-4 text-sm font-medium text-blue-600 border-b-2 border-blue-600 bg-blue-50">
+                            <i class="fas fa-tasks mr-2"></i>Daily Tasks
+                        </button>
+                        <button data-event="click:showCalendarView" class="px-6 py-4 text-sm font-medium text-gray-500 hover:text-gray-700 transition-colors">
+                            <i class="fas fa-calendar mr-2"></i>Calendar View
+                        </button>
+                        <button data-event="click:showAnalyticsView" class="px-6 py-4 text-sm font-medium text-gray-500 hover:text-gray-700 transition-colors">
+                            <i class="fas fa-chart-line mr-2"></i>Analytics
+                        </button>
+                    </div>
+
+                    <!-- Search and Filter Bar -->
+                    <div class="p-6 border-b border-gray-200">
+                        <div class="flex flex-col sm:flex-row gap-4">
+                            <div class="flex-1">
+                                <div class="relative">
+                                    <i class="fas fa-search absolute left-3 top-1/2 transform -translate-y-1/2 text-gray-400"></i>
+                                    <input type="text" placeholder="Search tasks..." 
+                                           class="w-full pl-10 pr-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent">
+                                </div>
+                            </div>
+                            <div class="flex gap-2">
+                                <!-- @STATE: selectedFilters:array = [] -->
+                                <select data-event="change:filterByCategory" class="px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent">
+                                    <option value="">All Categories</option>
+                                    <option value="os">Operating Systems</option>
+                                    <option value="dbms">Database Management</option>
+                                    <option value="cn">Computer Networks</option>
+                                    <option value="dsa">Data Structures</option>
+                                    <option value="react">React Development</option>
+                                </select>
+                                <select data-event="change:filterByStatus" class="px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent">
+                                    <option value="">All Status</option>
+                                    <option value="completed">Completed</option>
+                                    <option value="pending">Pending</option>
+                                </select>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Daily Task List -->
+                <div class="space-y-4">
+                    <!-- Date Header -->
+                    <div class="flex items-center justify-between">
+                        <div class="flex items-center space-x-4">
+                            <button data-event="click:previousDay" class="p-2 text-gray-400 hover:text-gray-600 transition-colors">
+                                <i class="fas fa-chevron-left"></i>
+                            </button>
+                            <div>
+                                <h2 class="text-2xl font-bold text-gray-900" data-bind="currentDate.formatted">Today, August 15</h2>
+                                <p class="text-sm text-gray-500" data-bind="currentDate.dayInfo">Day 9 of 40 • 7 tasks scheduled</p>
+                            </div>
+                            <button data-event="click:nextDay" class="p-2 text-gray-400 hover:text-gray-600 transition-colors">
+                                <i class="fas fa-chevron-right"></i>
+                            </button>
+                        </div>
+                        <div class="flex items-center space-x-2">
+                            <div class="bg-green-100 text-green-800 px-3 py-1 rounded-full text-sm font-medium">
+                                <span data-bind="dailyProgress.completed">6</span>/<span data-bind="dailyProgress.total">7</span> completed
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Task Cards -->
+                    <!-- @MAP: dailyTasks.map(task => ( -->
+                    <div class="bg-white rounded-xl shadow-sm border border-gray-200 p-6 hover:shadow-md transition-shadow">
+                        <div class="flex items-start space-x-4">
+                            <div class="flex-shrink-0 mt-1">
+                                <input type="checkbox" checked data-event="change:toggleTaskCompletion" 
+                                       class="w-5 h-5 text-blue-600 border-gray-300 rounded focus:ring-blue-500 focus:ring-2">
+                            </div>
+                            <div class="flex-1 min-w-0">
+                                <div class="flex items-center space-x-3 mb-2">
+                                    <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-dbms text-white">
+                                        DBMS
+                                    </span>
+                                    <span class="text-sm text-gray-500" data-bind="task.estimatedTime">30 min</span>
+                                </div>
+                                <h4 class="text-lg font-medium text-gray-900 line-through" data-bind="task.title">
+                                    DBMS (Normalization, Transactions, Indexing)
+                                </h4>
+                                <p class="text-sm text-gray-600 mt-1" data-bind="task.description">
+                                    Study database normalization forms, ACID properties, and indexing strategies
+                                </p>
+                                <div class="flex items-center space-x-4 mt-3">
+                                    <button data-event="click:showTaskDetails" class="text-blue-600 hover:text-blue-800 text-sm font-medium">
+                                        View Details
+                                    </button>
+                                    <button data-event="click:addNotes" class="text-gray-500 hover:text-gray-700 text-sm">
+                                        <i class="fas fa-sticky-note mr-1"></i>Add Notes
+                                    </button>
+                                    <span class="text-xs text-green-600 font-medium" data-bind="task.completedAt">
+                                        <i class="fas fa-check-circle mr-1"></i>Completed 2h ago
+                                    </span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="bg-white rounded-xl shadow-sm border border-gray-200 p-6 hover:shadow-md transition-shadow">
+                        <div class="flex items-start space-x-4">
+                            <div class="flex-shrink-0 mt-1">
+                                <input type="checkbox" checked data-event="change:toggleTaskCompletion"
+                                       class="w-5 h-5 text-blue-600 border-gray-300 rounded focus:ring-blue-500 focus:ring-2">
+                            </div>
+                            <div class="flex-1 min-w-0">
+                                <div class="flex items-center space-x-3 mb-2">
+                                    <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-cn text-white">
+                                        Networks
+                                    </span>
+                                    <span class="text-sm text-gray-500" data-bind="task.estimatedTime">25 min</span>
+                                </div>
+                                <h4 class="text-lg font-medium text-gray-900 line-through" data-bind="task.title">
+                                    CN (TCP vs UDP, Routing, HTTP/HTTPS)
+                                </h4>
+                                <p class="text-sm text-gray-600 mt-1" data-bind="task.description">
+                                    Compare TCP and UDP protocols, understand routing mechanisms and HTTP vs HTTPS
+                                </p>
+                                <div class="flex items-center space-x-4 mt-3">
+                                    <button data-event="click:showTaskDetails" class="text-blue-600 hover:text-blue-800 text-sm font-medium">
+                                        View Details
+                                    </button>
+                                    <button data-event="click:addNotes" class="text-gray-500 hover:text-gray-700 text-sm">
+                                        <i class="fas fa-sticky-note mr-1"></i>Add Notes
+                                    </button>
+                                    <span class="text-xs text-green-600 font-medium" data-bind="task.completedAt">
+                                        <i class="fas fa-check-circle mr-1"></i>Completed 3h ago
+                                    </span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="bg-white rounded-xl shadow-sm border border-gray-200 p-6 hover:shadow-md transition-shadow border-l-4 border-l-orange-400">
+                        <div class="flex items-start space-x-4">
+                            <div class="flex-shrink-0 mt-1">
+                                <input type="checkbox" data-event="change:toggleTaskCompletion"
+                                       class="w-5 h-5 text-blue-600 border-gray-300 rounded focus:ring-blue-500 focus:ring-2">
+                            </div>
+                            <div class="flex-1 min-w-0">
+                                <div class="flex items-center space-x-3 mb-2">
+                                    <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-sql text-white">
+                                        SQL
+                                    </span>
+                                    <span class="text-sm text-gray-500" data-bind="task.estimatedTime">45 min</span>
+                                    <span class="inline-flex items-center px-2 py-0.5 rounded-full text-xs font-medium bg-orange-100 text-orange-800">
+                                        Due Soon
+                                    </span>
+                                </div>
+                                <h4 class="text-lg font-medium text-gray-900" data-bind="task.title">
+                                    SQL Joins, Aggregate Functions
+                                </h4>
+                                <p class="text-sm text-gray-600 mt-1" data-bind="task.description">
+                                    Practice different types of SQL joins and master aggregate functions like COUNT, SUM, AVG
+                                </p>
+                                <div class="flex items-center space-x-4 mt-3">
+                                    <button data-event="click:showTaskDetails" class="text-blue-600 hover:text-blue-800 text-sm font-medium">
+                                        View Details
+                                    </button>
+                                    <button data-event="click:addNotes" class="text-gray-500 hover:text-gray-700 text-sm">
+                                        <i class="fas fa-sticky-note mr-1"></i>Add Notes
+                                    </button>
+                                    <button data-event="click:startTask" class="bg-blue-600 hover:bg-blue-700 text-white text-sm px-4 py-1 rounded-md transition-colors">
+                                        Start Task
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- @END_MAP )) -->
+
+                    <!-- Load More Button -->
+                    <div class="text-center py-6">
+                        <button data-event="click:loadMoreTasks" class="bg-gray-100 hover:bg-gray-200 text-gray-700 px-6 py-2 rounded-lg font-medium transition-colors">
+                            Load Previous Days
+                        </button>
+                    </div>
+                </div>
+            </div>
+            <!-- @END_COMPONENT: MainContent -->
+        </div>
+    </div>
+
+    <!-- @COMPONENT: FloatingActionButton -->
+    <div class="fixed bottom-6 right-6">
+        <button data-event="click:quickAddTask" class="bg-blue-600 hover:bg-blue-700 text-white rounded-full p-4 shadow-lg hover:shadow-xl transition-all transform hover:scale-105">
+            <i class="fas fa-plus text-xl"></i>
+        </button>
+    </div>
+    <!-- @END_COMPONENT: FloatingActionButton -->
+
+    <!-- @COMPONENT: TaskDetailsModal [hidden by default] -->
+    <div class="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center p-4 hidden" data-modal="taskDetails">
+        <div class="bg-white rounded-xl max-w-2xl w-full max-h-[90vh] overflow-y-auto">
+            <div class="p-6 border-b border-gray-200">
+                <div class="flex items-center justify-between">
+                    <h3 class="text-xl font-semibold text-gray-900" data-bind="modal.taskTitle">Task Details</h3>
+                    <button data-event="click:closeModal" class="text-gray-400 hover:text-gray-600">
+                        <i class="fas fa-times text-xl"></i>
+                    </button>
+                </div>
+            </div>
+            <div class="p-6 space-y-6">
+                <div>
+                    <h4 class="font-medium text-gray-900 mb-2">Description</h4>
+                    <p class="text-gray-600" data-bind="modal.taskDescription">Detailed task description will appear here...</p>
+                </div>
+                <div>
+                    <h4 class="font-medium text-gray-900 mb-2">Resources</h4>
+                    <div class="space-y-2">
+                        <!-- @MAP: task.resources.map(resource => ( -->
+                        <a href="#" class="block p-3 bg-gray-50 rounded-lg hover:bg-gray-100 transition-colors">
+                            <div class="flex items-center space-x-3">
+                                <i class="fas fa-external-link-alt text-blue-600"></i>
+                                <span class="text-blue-600 hover:text-blue-800" data-bind="resource.title">Resource Title</span>
+                            </div>
+                        </a>
+                        <!-- @END_MAP )) -->
+                    </div>
+                </div>
+                <div>
+                    <h4 class="font-medium text-gray-900 mb-2">Notes</h4>
+                    <textarea placeholder="Add your notes here..." rows="4" 
+                              class="w-full p-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent"
+                              data-bind="task.notes"></textarea>
+                </div>
+            </div>
+            <div class="p-6 border-t border-gray-200 flex justify-end space-x-4">
+                <button data-event="click:closeModal" class="px-4 py-2 text-gray-600 hover:text-gray-800 transition-colors">
+                    Cancel
+                </button>
+                <button data-event="click:saveNotes" class="bg-blue-600 hover:bg-blue-700 text-white px-6 py-2 rounded-lg transition-colors">
+                    Save Notes
+                </button>
+            </div>
+        </div>
+    </div>
+    <!-- @END_COMPONENT: TaskDetailsModal -->
+
+    <script>
+        // TODO: Implement business logic, API calls, and state management
+        
+        (function() {
+            // Mock data for demonstration
+            const tasks = [
+                {
+                    id: 1,
+                    date: '2025-08-15',
+                    category: 'DBMS',
+                    title: 'DBMS (Normalization, Transactions, Indexing)',
+                    description: 'Study database normalization forms, ACID properties, and indexing strategies',
+                    completed: true,
+                    estimatedTime: '30 min',
+                    completedAt: '2h ago'
+                },
+                {
+                    id: 2,
+                    date: '2025-08-15',
+                    category: 'CN',
+                    title: 'CN (TCP vs UDP, Routing, HTTP/HTTPS)',
+                    description: 'Compare TCP and UDP protocols, understand routing mechanisms and HTTP vs HTTPS',
+                    completed: true,
+                    estimatedTime: '25 min',
+                    completedAt: '3h ago'
+                },
+                {
+                    id: 3,
+                    date: '2025-08-15',
+                    category: 'SQL',
+                    title: 'SQL Joins, Aggregate Functions',
+                    description: 'Practice different types of SQL joins and master aggregate functions like COUNT, SUM, AVG',
+                    completed: false,
+                    estimatedTime: '45 min'
+                }
+            ];
+
+            // Progress calculation example
+            function updateProgress() {
+                const totalTasks = 280;
+                const completedTasks = 89;
+                const percentage = Math.round((completedTasks / totalTasks) * 100);
+                
+                // Update progress ring
+                const progressRing = document.querySelector('.progress-ring');
+                if (progressRing) {
+                    const circumference = 2 * Math.PI * 45;
+                    const offset = circumference - (percentage / 100) * circumference;
+                    progressRing.style.strokeDashoffset = offset;
+                }
+            }
+
+            // Initialize app
+            function init() {
+                updateProgress();
+                
+                // Add event listeners for interactive elements
+                document.addEventListener('click', function(e) {
+                    const target = e.target.closest('[data-event]');
+                    if (target) {
+                        const event = target.dataset.event;
+                        console.log('Event triggered:', event);
+                        // TODO: Handle specific events
+                    }
+                });
+
+                // Checkbox change handlers
+                document.addEventListener('change', function(e) {
+                    if (e.target.type === 'checkbox' && e.target.dataset.event) {
+                        console.log('Task completion toggled');
+                        // TODO: Update task status in database
+                        // TODO: Update progress indicators
+                        // TODO: Show success animation
+                    }
+                });
+            }
+
+            // Initialize when DOM is ready
+            if (document.readyState === 'loading') {
+                document.addEventListener('DOMContentLoaded', init);
+            } else {
+                init();
+            }
+        })();
+    </script>
+</body>
+</html>
